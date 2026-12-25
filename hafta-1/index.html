@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sayfanın telefonda küçültülmeden, ekran genişliğinde açılmasını sağlar. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dalya | Mobilya ve Ev</title>
+  <meta name="description" content="Kanepe, yemek odası, yatak odası, aydınlatma ve dekorasyon ürünleri.">
+  <link rel="icon" href="assets/images/favicon.svg">
+
+  <!-- Yazı tipi, Bootstrap ve Bootstrap ikonları internetten gelir. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Bizim CSS'imiz en sonda gelir, böylece Bootstrap'in ayarlarını ezebilir.
+       HTML yalnızca main.css'i çağırır; diğer dosyalar main.css içinde toplanır. -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- ============================================================
+       1. DUYURU ÇUBUĞU
+       Sayfanın en üstündeki tek satırlık bilgi alanı.
+       text-center: yazıyı ortalar
+       py-2: üstten ve alttan boşluk, px-3: sağdan ve soldan boşluk
+       duyuru: bizim sınıfımız, rengi css/sections/header.css içinde
+       ============================================================ -->
+  <div class="duyuru text-center py-2 px-3">
+    5.000 TL üzeri siparişlerde kargo ücretsiz. İlk siparişine özel kod: <strong>EV10</strong>
+  </div>
+
+  <!-- ============================================================
+       2. HEADER
+       sticky-top: sayfa aşağı kayarken header ekranın üstünde kalır.
+       navbar-expand-lg: 992 piksel ve üstünde menü açık durur,
+       altında üç çizgili butona saklanır.
+       ============================================================ -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Ana menü">
+      <!-- container-xl: içeriği ortalar, çok geniş ekranda kenar boşluğu bırakır -->
+      <div class="container-xl">
+
+        <!-- Logo -->
+        <a class="navbar-brand marka" href="index.html">dalya</a>
+
+        <!-- İkonlar: HTML'de menüden önce yazıldı, böylece telefonda logonun yanında durur.
+             order-lg-3: büyük ekranda ikonları en sağa taşır.
+             ms-auto: telefonda ikonları sağa iter. -->
+        <div class="d-flex align-items-center order-lg-3 ms-auto ms-lg-0">
+          <!-- aria-label: yazısı olmayan butonun ne işe yaradığını ekran okuyucuya söyler -->
+          <button class="btn btn-ikon" type="button" aria-label="Ara"><i class="bi bi-search"></i></button>
+          <button class="btn btn-ikon" type="button" aria-label="Favoriler"><i class="bi bi-heart"></i></button>
+          <button class="btn btn-ikon" type="button" aria-label="Sepet"><i class="bi bi-bag"></i></button>
+
+          <!-- Menü butonu: yalnızca küçük ekranda görünür.
+               data-bs-toggle="collapse": basınca bir kutu açılıp kapanır.
+               data-bs-target="#anaMenu": açılacak kutunun id'si. Başında # olmalı. -->
+          <button class="navbar-toggler ms-1" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#anaMenu"
+                  aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Açılıp kapanan menü. id değeri, butondaki data-bs-target ile aynı. -->
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <!-- mx-auto: linkleri ortalar, gap-lg-3: büyük ekranda linkler arası boşluk -->
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Tüm Ürünler</a></li>
+            <li class="nav-item"><a class="nav-link indirim" href="#">İndirim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">İletişim</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+
+    <!-- ============================================================
+         3. HERO (SLIDER)
+         Bootstrap carousel ile üç fotoğraflı slider.
+         data-bs-ride="carousel": sayfa açılınca kendiliğinden döner.
+         carousel-fade: slaytlar kaymak yerine solarak değişir.
+         Stiller: css/sections/hero.css
+         ============================================================ -->
+    <section class="hero" aria-label="Öne çıkanlar">
+      <div class="carousel slide carousel-fade" id="heroSlider" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <!-- 1. slayt. Yalnızca İLK slaytta "active" sınıfı olur.
+               Hiçbir slaytta active yoksa slider boş görünür. -->
+          <div class="carousel-item active">
+            <!-- object-fit: cover ile fotoğraf ezilmeden alanı doldurur (hero.css) -->
+            <img class="hero-gorsel" src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=1800&h=1000&fit=crop" alt="Aydınlık bir oturma odası">
+            <!-- hero-katman fotoğrafın tamamını kaplayan saydam katmandır, kartı alta iter -->
+            <div class="container-xl hero-katman">
+              <div class="hero-kart">
+                <!-- Sayfanın tek h1'i ilk slaytta; diğer slaytlarda h2 kullanıyoruz -->
+                <h1 class="hero-baslik">Evin, senin renginle başlasın</h1>
+                <p class="fs-5">Yeni sezon berjerler, konsollar ve aydınlatmalar.</p>
+                <a class="btn btn-vurgu btn-lg" href="#">Yeni sezonu gör</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. slayt: aynı blok, "active" OLMADAN -->
+          <div class="carousel-item">
+            <img class="hero-gorsel" src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1800&h=1000&fit=crop" alt="Uzun ahşap yemek masası ve sandalyeler">
+            <div class="container-xl hero-katman">
+              <div class="hero-kart">
+                <h2 class="hero-baslik">Uzun sofralar için</h2>
+                <p class="fs-5">Yemek odası ürünlerinde yeni set fiyatları.</p>
+                <a class="btn btn-vurgu btn-lg" href="#">Yemek odasına bak</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. slayt -->
+          <div class="carousel-item">
+            <img class="hero-gorsel" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1800&h=1000&fit=crop" alt="Berjer ve lambalı okuma köşesi">
+            <div class="container-xl hero-katman">
+              <div class="hero-kart">
+                <h2 class="hero-baslik">Köşeni kur, kitabını al</h2>
+                <p class="fs-5">Okuma köşesi için berjer ve lambalar.</p>
+                <a class="btn btn-vurgu btn-lg" href="#">Berjerleri incele</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Önceki / sonraki okları. data-bs-target slider'ın id'sini gösterir. -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Önceki</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span><span class="visually-hidden">Sonraki</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. AVANTAJLAR: haftanın görevi. Bu bölümü kendi projende sen yapacaksın. -->
+
+    <!-- 5. KATEGORİLER: haftanın görevi. Bu bölümü kendi projende sen yapacaksın. -->
+
+  </main>
+
+  <!-- FOOTER: 2. hafta -->
+
+  <!-- Bootstrap'in JavaScript'i: menünün açılıp kapanmasını ve slider'ın dönmesini bu dosya sağlar.
+       Biz bu hafta hiç JavaScript yazmadık. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

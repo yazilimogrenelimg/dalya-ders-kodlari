@@ -1,0 +1,21 @@
+/* Buton renklerini Bootstrap'in buton değişkenleriyle kendi renklerimize bağlıyoruz */
+.btn { font-weight: 700; }
+
+/* Ana buton: koyu yeşil */
+.btn-primary {
+  --bs-btn-bg: var(--ana); --bs-btn-border-color: var(--ana);
+  --bs-btn-hover-bg: var(--ana-koyu); --bs-btn-hover-border-color: var(--ana-koyu);
+  --bs-btn-active-bg: var(--ana-koyu); --bs-btn-active-border-color: var(--ana-koyu);
+  --bs-btn-disabled-bg: var(--ana); --bs-btn-disabled-border-color: var(--ana);
+}
+
+/* Vurgu butonu: sarı. Hero kartındaki "Yeni sezonu gör" butonu */
+.btn-vurgu {
+  --bs-btn-bg: var(--vurgu); --bs-btn-border-color: var(--vurgu); --bs-btn-color: var(--yazi);
+  --bs-btn-hover-bg: var(--vurgu-koyu); --bs-btn-hover-border-color: var(--vurgu-koyu); --bs-btn-hover-color: var(--yazi);
+  --bs-btn-active-bg: var(--vurgu-koyu); --bs-btn-active-color: var(--yazi);
+}
+
+/* Header'daki yuvarlak ikon butonları (ara, favoriler, sepet) */
+.btn-ikon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 1.25rem; }
+.btn-ikon:hover { background: var(--acik); }

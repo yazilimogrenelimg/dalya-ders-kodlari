@@ -1,0 +1,34 @@
+/* Hero üç katmandan oluşur: fotoğraf, onu kaplayan saydam katman ve kart */
+
+/* 1) Slayt "referans kutusu" olur: içindeki absolute eleman bu kutuya göre yerleşir */
+.hero .carousel-item { position: relative; }
+
+/* 2) Fotoğraf */
+.hero-gorsel {
+  display: block;
+  width: 100%;
+  /* clamp(en az, istenen, en çok): ekran yüksekliğinin %78'i,
+     ama 460 pikselden küçük, 760 pikselden büyük olmaz */
+  height: clamp(460px, 78vh, 760px);
+  object-fit: cover;          /* fotoğrafı ezmeden alanı doldur */
+}
+
+/* 3) Saydam katman: fotoğrafın tamamını kaplar ve kartı aşağı iter */
+.hero-katman {
+  position: absolute;
+  inset: 0;                   /* üst, sağ, alt ve sol kenarlara yapış */
+  display: flex;
+  align-items: flex-end;      /* kartı en alta it */
+  padding-bottom: 3rem;
+}
+
+/* 4) Yeşil kart */
+.hero-kart {
+  background: var(--ana);
+  color: #fff;
+  max-width: 480px;
+  padding: 2.5rem;
+  border-radius: 1rem;
+}
+
+.hero-baslik { font-size: clamp(2rem, 4vw, 3.25rem); }

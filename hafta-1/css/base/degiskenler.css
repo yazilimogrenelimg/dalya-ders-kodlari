@@ -1,0 +1,19 @@
+/* Sitenin bütün renkleri burada. Kendi projende önce bu renkleri değiştir:
+   burada bir rengi değiştirdiğinde onu kullanan her yer birlikte değişir.
+   Kullanırken rengi değil adını yazıyoruz: background: var(--ana); */
+:root {
+  --ana: #17513f;        /* koyu yeşil: duyuru çubuğu, logo, hero kartı */
+  --ana-koyu: #0e3a2c;   /* butonların üzerine gelince */
+  --vurgu: #f2b632;      /* sarı: vurgu butonu, indirim kodu */
+  --vurgu-koyu: #dda01a;
+  --sicak: #c8471b;      /* turuncu: menüdeki İndirim linki */
+  --acik: #e6f0ea;       /* açık yeşil: ikonların üzerine gelince */
+  --yazi: #16211d;       /* yazı rengi */
+
+  /* Bootstrap'in kendi değişkenleri: yazı tipini, yazı rengini ve köşe yuvarlaklığını değiştirir */
+  --bs-body-font-family: "Manrope", sans-serif;
+  --bs-body-color: var(--yazi);
+  --bs-link-color-rgb: 23, 81, 63;
+  --bs-border-radius: 0.6rem;
+  --bs-border-radius-lg: 0.6rem;
+}
