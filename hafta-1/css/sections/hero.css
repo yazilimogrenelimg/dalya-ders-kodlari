@@ -1,4 +1,5 @@
-/* Hero üç katmandan oluşur: fotoğraf, onu kaplayan saydam katman ve kart */
+/* 1. HAFTA · Hero (slider)
+   Hero üç katmandan oluşur: fotoğraf, onu kaplayan saydam katman ve kart */
 
 /* 1) Slayt "referans kutusu" olur: içindeki absolute eleman bu kutuya göre yerleşir */
 .hero .carousel-item { position: relative; }

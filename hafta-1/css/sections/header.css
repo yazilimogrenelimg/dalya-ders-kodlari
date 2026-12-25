@@ -1,4 +1,4 @@
-/* ---------- Duyuru çubuğu ---------- */
+/* ---------- 1. HAFTA · Duyuru çubuğu ---------- */
 .duyuru {
   background: var(--ana);   /* renk değişkenlerden geliyor */
   color: #fff;
@@ -6,7 +6,7 @@
 }
 .duyuru strong { color: var(--vurgu); }   /* indirim kodu sarı görünsün */
 
-/* ---------- Header ---------- */
+/* ---------- 1. HAFTA · Header ve menü ---------- */
 .site-header { background: #fff; border-bottom: 1px solid #e9ecef; }
 
 /* Logo. !important: Bootstrap'in navbar-brand rengini ezmek için */

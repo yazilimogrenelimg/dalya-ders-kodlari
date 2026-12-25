@@ -1,38 +1,27 @@
 # 1. hafta: Sitenin girişi
 
+**Ders:** 25 Aralık · **Görev teslimi:** 31 Aralık Perşembe, 23.59
+
 Derste Dalya'nın en üst kısmını yazdık: duyuru çubuğu, telefonda açılıp kapanan menü ve üç fotoğraflı slider. Bu hafta hiç JavaScript yazmadık; menüyü ve slider'ı Bootstrap'in hazır kodu çalıştırıyor.
 
-## Bu hafta değişen dosyalar
+## Bu hafta eklenenler
 
-| Dosya | Ne eklendi |
-|---|---|
-| `index.html` | Duyuru çubuğu, header ve menü, slider (3 slayt) |
-| `css/sections/header.css` | Duyuru çubuğunun ve header'ın renkleri, logo, menü linkleri |
-| `css/sections/hero.css` | Fotoğraf, saydam katman ve yeşil kartın yerleşimi |
+| Dosya | Koddaki başlık | Ne eklendi |
+|---|---|---|
+| `index.html` | `1. HAFTA · DUYURU ÇUBUĞU` | Sayfanın en üstündeki bilgi şeridi |
+| `index.html` | `1. HAFTA · HEADER VE MENÜ` | Logo, ikonlar, telefonda açılan menü |
+| `index.html` | `1. HAFTA · HERO (SLIDER)` | Üç fotoğraflı slider ve yeşil kart |
+| `css/sections/header.css` | `1. HAFTA · Duyuru çubuğu`, `1. HAFTA · Header ve menü` | Renkler, logo, menü linkleri |
+| `css/sections/hero.css` | `1. HAFTA · Hero (slider)` | Fotoğraf, saydam katman ve kartın yerleşimi |
 
-Diğer dosyalar (`main.css`, `degiskenler.css`, `genel.css`, `butonlar.css`) başlangıç kodunda hazır geldi; açıklamalar eklendi.
+Başlangıç kodunda hazır gelen dosyalar: `css/main.css`, `css/base/degiskenler.css`, `css/base/genel.css`, `css/components/butonlar.css`.
 
-## Klasör yapısı
+## Bu haftanın görevi (kodda yok)
 
-```
-hafta-1/
-├── index.html
-├── assets/images/favicon.svg
-└── css/
-    ├── main.css                → bütün CSS dosyalarını toplar
-    ├── base/degiskenler.css    → sitenin renkleri
-    ├── base/genel.css          → bütün sayfaya uygulanan kurallar
-    ├── components/butonlar.css → buton renkleri
-    └── sections/
-        ├── header.css          → duyuru çubuğu ve header
-        ├── hero.css            → slider
-        └── anasayfa.css        → BOŞ: haftanın görevi
-```
+| Dosya | Koddaki not | Senin yapacağın |
+|---|---|---|
+| `index.html` | `1. HAFTA GÖREVİ · AVANTAJLAR` | Dört avantajlı şerit |
+| `index.html` | `1. HAFTA GÖREVİ · KATEGORİLER` | 4-6 kategori kartı |
+| `css/sections/anasayfa.css` | `1. HAFTA GÖREVİ` | İki bölümün CSS'i |
 
-## Haftanın görevi burada yok
-
-`index.html` içindeki `4. AVANTAJLAR` ve `5. KATEGORİLER` notları ile boş `anasayfa.css` dosyası senin görevin. Görevin anlatımı ve teslimi sitedeki **"1. Hafta: Eğitimden Sonra"** dersinde.
-
-## Çalıştır
-
-Klasörü VS Code'da aç, `index.html` dosyasına sağ tıkla ve **Open with Live Server** seç. Fotoğraflar ve Bootstrap internetten geldiği için internet bağlantısı gerekir.
+Görevin anlatımı ve teslimi sitedeki **"1. Hafta: Eğitimden Sonra"** dersinde.
