@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ürün | Dalya</title>
+  <meta name="description" content="Ürün detayı, ölçü ve malzeme bilgisi.">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- DUYURU ÇUBUĞU -->
+  <div class="duyuru text-center py-2 px-3">5.000 TL üzeri siparişlerde kargo ücretsiz. İlk siparişine özel kod: <strong>EV10</strong></div>
+
+  <!-- HEADER -->
+  <header class="site-header sticky-top bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Ana menü">
+      <div class="container-xl">
+        <a class="navbar-brand marka" href="index.html">dalya</a>
+        <div class="d-flex align-items-center gap-1 order-lg-3">
+          <a class="btn btn-ikon" href="#" aria-label="Ara"><i class="bi bi-search"></i></a>
+          <a class="btn btn-ikon d-none d-sm-inline-flex" href="#" aria-label="Siparişlerim"><i class="bi bi-box-seam"></i></a>
+          <a class="btn btn-ikon" href="#" aria-label="Favorilerim"><i class="bi bi-heart"></i></a>
+          <a class="btn btn-ikon" href="sepet.html" aria-label="Sepetim"><i class="bi bi-bag"></i><span class="rozet d-none" id="sepetSayisi"></span></a>
+          <button class="navbar-toggler border-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç"><span class="navbar-toggler-icon"></span></button>
+        </div>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kategoriler</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="urunler.html">Oturma Grubu</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Yemek Odası</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Yatak Odası</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Aydınlatma</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Depolama</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Dekorasyon</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="urunler.html">Tüm Ürünler</a></li>
+            <li class="nav-item"><a class="nav-link indirim-linki" href="#">İndirim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+    <section class="py-4 py-lg-5">
+      <div class="container-xl">
+        <nav aria-label="Sayfa yolu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="urunler.html">Ürünler</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="yolAdi"></li>
+          </ol>
+        </nav>
+
+        <!-- Ürün bulunamazsa görünür -->
+        <div class="d-none" id="bulunamadi">
+          <h1 class="h2">Bu ürünü bulamadık.</h1>
+          <a class="btn btn-primary mt-2" href="urunler.html">Ürünlere dön</a>
+        </div>
+
+        <!-- Ürün bulununca görünür -->
+        <div class="d-none" id="urunIcerigi">
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-7">
+              <img class="urun-gorseli" id="urunGorseli" alt="">
+            </div>
+            <div class="col-lg-5">
+              <p class="text-body-secondary mb-1" id="urunKategorisi"></p>
+              <h1 id="urunAdi"></h1>
+              <p class="fs-5" id="urunAciklamasi"></p>
+              <p class="fs-2 fw-bold"><span id="urunFiyati"></span> <s class="fs-5 fw-normal text-body-secondary" id="urunEskiFiyati"></s></p>
+              <div class="mb-4 d-none" id="secenekAlani">
+                <label class="form-label fw-bold" for="secenekKutusu" id="secenekBasligi"></label>
+                <select class="form-select form-select-lg" id="secenekKutusu"></select>
+              </div>
+              <button class="btn btn-primary btn-lg w-100" type="button" id="sepeteEkle">Sepete ekle</button>
+              <div class="alert alert-success d-none mt-3 mb-0" role="status" id="eklendiMesaji">Sepete eklendi. <a class="alert-link" href="sepet.html">Sepete git</a></div>
+              <ul class="list-unstyled border-top mt-4 pt-3 mb-0">
+                <li class="mb-2"><i class="bi bi-truck me-2"></i>5-7 iş gününde teslim</li>
+                <li><i class="bi bi-arrow-counterclockwise me-2"></i>14 gün içinde iade</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SEKMELER -->
+          <ul class="nav nav-tabs mt-5" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ozellikler" type="button" role="tab" aria-controls="ozellikler" aria-selected="true">Özellikler</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#teslimat" type="button" role="tab" aria-controls="teslimat" aria-selected="false">Teslimat ve iade</button></li>
+          </ul>
+          <div class="tab-content py-4">
+            <div class="tab-pane fade show active" id="ozellikler" role="tabpanel">
+              <p class="mb-2"><strong>Ölçü:</strong> <span id="urunOlcusu"></span></p>
+              <p class="mb-0"><strong>Malzeme:</strong> <span id="urunMalzemesi"></span></p>
+            </div>
+            <div class="tab-pane fade" id="teslimat" role="tabpanel">
+              <p class="mb-0">Siparişin 5-7 iş günü içinde kapına gelir. Teslim aldıktan sonra 14 gün içinde kullanılmamış ürünü iade edebilirsin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: kendi footer'ını buraya kopyala (index.html içindeki footer'ın) -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

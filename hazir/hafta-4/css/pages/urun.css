@@ -1,0 +1,3 @@
+.urun-gorseli { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; background: var(--acik); }
+.nav-tabs { --bs-nav-link-color: var(--yazi); }
+.nav-tabs .nav-link.active { font-weight: 700; }
