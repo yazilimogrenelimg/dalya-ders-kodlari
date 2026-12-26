@@ -8,6 +8,8 @@ Bu depoda 5 haftalık e-ticaret eğitiminde **eğitmenle birlikte derste yazdı�
 dalya-ders-kodlari/
 ├── iskelet/    → Projenin 5 haftalık haritası. Dosyalar VS Code'daki gibi, ama içlerinde kod yok:
 │                 yalnızca hangi bölümün hangi hafta, derste mi görevde mi yazılacağı yazıyor.
+├── hazirlik/   → Dersten önce yapılacak alıştırmalar (örneğin hafta-3-js)
+├── hazir/      → O hafta dersten önce projene kopyalayacağın hazır dosyalar (örneğin hafta-3)
 ├── hafta-1/    → 1. derste yazılan kod
 ├── hafta-2/    → 2. dersten sonra eklenecek
 ├── hafta-3/

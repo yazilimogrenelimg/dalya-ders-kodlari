@@ -1,0 +1,6 @@
+.breadcrumb a { color: inherit; }
+.filtreler legend { font-size: 1rem; font-weight: 700; }
+.filtreler .form-check { margin-bottom: 0.6rem; }
+.form-check-input:checked { background-color: var(--ana); border-color: var(--ana); }
+.form-range::-webkit-slider-thumb { background: var(--ana); }
+.form-range::-moz-range-thumb { background: var(--ana); }

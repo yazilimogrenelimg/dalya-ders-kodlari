@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tüm Ürünler | Dalya</title>
+  <meta name="description" content="Dalya ürünlerini ara ve filtrele.">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- DUYURU ÇUBUĞU -->
+  <div class="duyuru text-center py-2 px-3">5.000 TL üzeri siparişlerde kargo ücretsiz. İlk siparişine özel kod: <strong>EV10</strong></div>
+
+  <!-- HEADER -->
+  <header class="site-header sticky-top bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Ana menü">
+      <div class="container-xl">
+        <a class="navbar-brand marka" href="index.html">dalya</a>
+        <div class="d-flex align-items-center gap-1 order-lg-3">
+          <a class="btn btn-ikon" href="#" aria-label="Ara"><i class="bi bi-search"></i></a>
+          <a class="btn btn-ikon d-none d-sm-inline-flex" href="#" aria-label="Siparişlerim"><i class="bi bi-box-seam"></i></a>
+          <a class="btn btn-ikon" href="#" aria-label="Favorilerim"><i class="bi bi-heart"></i></a>
+          <a class="btn btn-ikon" href="#" aria-label="Sepetim"><i class="bi bi-bag"></i></a>
+          <button class="navbar-toggler border-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç"><span class="navbar-toggler-icon"></span></button>
+        </div>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kategoriler</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="urunler.html">Oturma Grubu</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Yemek Odası</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Yatak Odası</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Aydınlatma</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Depolama</a></li>
+                <li><a class="dropdown-item" href="urunler.html">Dekorasyon</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="urunler.html">Tüm Ürünler</a></li>
+            <li class="nav-item"><a class="nav-link indirim-linki" href="#">İndirim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+    <section class="py-4 py-lg-5">
+      <div class="container-xl">
+        <nav aria-label="Sayfa yolu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ürünler</li>
+          </ol>
+        </nav>
+        <h1 class="mb-4" id="sayfaBasligi">Tüm ürünler</h1>
+        <div class="row g-4">
+          <!-- FİLTRELER: mobilde yandan açılır, masaüstünde sabit durur -->
+          <aside class="col-lg-3">
+            <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filtrePaneli" aria-labelledby="filtreBasligi">
+              <div class="offcanvas-header">
+                <h2 class="offcanvas-title h5" id="filtreBasligi">Filtreler</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filtrePaneli" aria-label="Kapat"></button>
+              </div>
+              <form class="offcanvas-body d-block filtreler" id="filtreFormu">
+                <label class="form-label fw-bold" for="arama">Ara</label>
+                <input class="form-control mb-4" type="search" id="arama" name="ara" placeholder="Ürün adı">
+                <fieldset class="mb-4">
+                  <legend>Kategori</legend>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="kategori" value="oturma" id="kat-oturma">
+                    <label class="form-check-label" for="kat-oturma">Oturma Grubu</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="kategori" value="yemek" id="kat-yemek">
+                    <label class="form-check-label" for="kat-yemek">Yemek Odası</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="kategori" value="yatak" id="kat-yatak">
+                    <label class="form-check-label" for="kat-yatak">Yatak Odası</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="kategori" value="aydinlatma" id="kat-aydinlatma">
+                    <label class="form-check-label" for="kat-aydinlatma">Aydınlatma</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="kategori" value="depolama" id="kat-depolama">
+                    <label class="form-check-label" for="kat-depolama">Depolama</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="kategori" value="dekorasyon" id="kat-dekorasyon">
+                    <label class="form-check-label" for="kat-dekorasyon">Dekorasyon</label>
+                  </div>
+                </fieldset>
+                <!-- HAFTANIN GÖREVİ: fiyat, indirim ve stok filtreleri buraya -->
+              </form>
+            </div>
+          </aside>
+          <div class="col-lg-9">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <p class="mb-0" id="sonucSayisi" aria-live="polite"></p>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtrePaneli"><i class="bi bi-sliders"></i> Filtrele</button>
+                <!-- HAFTANIN GÖREVİ: sıralama kutusu buraya -->
+              </div>
+            </div>
+            <div class="row g-3 g-lg-4" id="urunListesi"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: kendi footer'ını buraya kopyala (2. haftada index.html içinde yaptığın footer) -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
