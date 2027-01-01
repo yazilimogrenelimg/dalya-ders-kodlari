@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sayfanın telefonda küçültülmeden, ekran genişliğinde açılmasını sağlar. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dalya | Mobilya ve Ev</title>
+  <meta name="description" content="Kanepe, yemek odası, yatak odası, aydınlatma ve dekorasyon ürünleri.">
+  <link rel="icon" href="assets/images/favicon.svg">
+
+  <!-- Yazı tipi, Bootstrap ve Bootstrap ikonları internetten gelir. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Bizim CSS'imiz en sonda gelir, böylece Bootstrap'in ayarlarını ezebilir.
+       HTML yalnızca main.css'i çağırır; diğer dosyalar main.css içinde toplanır. -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- ============================================================
+       1. HAFTA · DUYURU ÇUBUĞU
+       Sayfanın en üstündeki tek satırlık bilgi alanı.
+       text-center: yazıyı ortalar
+       py-2: üstten ve alttan boşluk, px-3: sağdan ve soldan boşluk
+       duyuru: bizim sınıfımız, rengi css/sections/header.css içinde
+       ============================================================ -->
+  <div class="duyuru text-center py-2 px-3">
+    5.000 TL üzeri siparişlerde kargo ücretsiz. İlk siparişine özel kod: <strong>EV10</strong>
+  </div>
+
+  <!-- ============================================================
+       1. HAFTA · HEADER VE MENÜ
+       sticky-top: sayfa aşağı kayarken header ekranın üstünde kalır.
+       navbar-expand-lg: 992 piksel ve üstünde menü açık durur,
+       altında üç çizgili butona saklanır.
+       ============================================================ -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Ana menü">
+      <!-- container-xl: içeriği ortalar, çok geniş ekranda kenar boşluğu bırakır -->
+      <div class="container-xl">
+
+        <!-- Logo -->
+        <a class="navbar-brand marka" href="index.html">dalya</a>
+
+        <!-- İkonlar: HTML'de menüden önce yazıldı, böylece telefonda logonun yanında durur.
+             order-lg-3: büyük ekranda ikonları en sağa taşır.
+             ms-auto: telefonda ikonları sağa iter. -->
+        <div class="d-flex align-items-center order-lg-3 ms-auto ms-lg-0">
+          <!-- aria-label: yazısı olmayan butonun ne işe yaradığını ekran okuyucuya söyler -->
+          <button class="btn btn-ikon" type="button" aria-label="Ara"><i class="bi bi-search"></i></button>
+          <button class="btn btn-ikon" type="button" aria-label="Favoriler"><i class="bi bi-heart"></i></button>
+          <button class="btn btn-ikon" type="button" aria-label="Sepet"><i class="bi bi-bag"></i></button>
+
+          <!-- Menü butonu: yalnızca küçük ekranda görünür.
+               data-bs-toggle="collapse": basınca bir kutu açılıp kapanır.
+               data-bs-target="#anaMenu": açılacak kutunun id'si. Başında # olmalı. -->
+          <button class="navbar-toggler ms-1" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#anaMenu"
+                  aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Açılıp kapanan menü. id değeri, butondaki data-bs-target ile aynı. -->
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <!-- mx-auto: linkleri ortalar, gap-lg-3: büyük ekranda linkler arası boşluk -->
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Tüm Ürünler</a></li>
+            <li class="nav-item"><a class="nav-link indirim" href="#">İndirim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">İletişim</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+
+    <!-- ============================================================
+         1. HAFTA · HERO (SLIDER)
+         Bootstrap carousel ile üç fotoğraflı slider.
+         data-bs-ride="carousel": sayfa açılınca kendiliğinden döner.
+         carousel-fade: slaytlar kaymak yerine solarak değişir.
+         Stiller: css/sections/hero.css
+         ============================================================ -->
+    <section class="hero" aria-label="Öne çıkanlar">
+      <div class="carousel slide carousel-fade" id="heroSlider" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <!-- 1. slayt. Yalnızca İLK slaytta "active" sınıfı olur.
+               Hiçbir slaytta active yoksa slider boş görünür. -->
+          <div class="carousel-item active">
+            <!-- object-fit: cover ile fotoğraf ezilmeden alanı doldurur (hero.css) -->
+            <img class="hero-gorsel" src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=1800&h=1000&fit=crop" alt="Aydınlık bir oturma odası">
+            <!-- hero-katman fotoğrafın tamamını kaplayan saydam katmandır, kartı alta iter -->
+            <div class="container-xl hero-katman">
+              <div class="hero-kart">
+                <!-- Sayfanın tek h1'i ilk slaytta; diğer slaytlarda h2 kullanıyoruz -->
+                <h1 class="hero-baslik">Evin, senin renginle başlasın</h1>
+                <p class="fs-5">Yeni sezon berjerler, konsollar ve aydınlatmalar.</p>
+                <a class="btn btn-vurgu btn-lg" href="#">Yeni sezonu gör</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. slayt: aynı blok, "active" OLMADAN -->
+          <div class="carousel-item">
+            <img class="hero-gorsel" src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=1800&h=1000&fit=crop" alt="Uzun ahşap yemek masası ve sandalyeler">
+            <div class="container-xl hero-katman">
+              <div class="hero-kart">
+                <h2 class="hero-baslik">Uzun sofralar için</h2>
+                <p class="fs-5">Yemek odası ürünlerinde yeni set fiyatları.</p>
+                <a class="btn btn-vurgu btn-lg" href="#">Yemek odasına bak</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. slayt -->
+          <div class="carousel-item">
+            <img class="hero-gorsel" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1800&h=1000&fit=crop" alt="Berjer ve lambalı okuma köşesi">
+            <div class="container-xl hero-katman">
+              <div class="hero-kart">
+                <h2 class="hero-baslik">Köşeni kur, kitabını al</h2>
+                <p class="fs-5">Okuma köşesi için berjer ve lambalar.</p>
+                <a class="btn btn-vurgu btn-lg" href="#">Berjerleri incele</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Önceki / sonraki okları. data-bs-target slider'ın id'sini gösterir. -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Önceki</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span><span class="visually-hidden">Sonraki</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         1. HAFTA GÖREVİ · AVANTAJLAR
+         Bu bölümü kendi projende sen yapacaksın. Anlatımı sitedeki
+         "1. Hafta: Eğitimden Sonra" dersinin "Haftanın Görevi" adımında.
+         ============================================================ -->
+
+    <!-- ============================================================
+         1. HAFTA GÖREVİ · KATEGORİLER
+         Bu bölümü de kendi projende sen yapacaksın.
+         ============================================================ -->
+
+    <!-- ============================================================
+         2. HAFTA · ÖNE ÇIKAN ÜRÜNLER
+         Tekrar kullanılan ürün kartı. Stiller: css/components/urun-karti.css
+         ============================================================ -->
+    <section class="bolum" aria-label="Öne çıkan ürünler">
+      <div class="container-xl">
+        <h2 class="bolum-baslik">Öne çıkanlar</h2>
+        <!-- g-3 g-lg-4: kartlar arası boşluk, bilgisayarda biraz daha geniş -->
+        <div class="row g-3 g-lg-4">
+            <!-- Tek bir kartı eksiksiz bitirip sonra kopyaladık.
+                 col-6 col-lg-3: telefonda iki, bilgisayarda dört kart yan yana -->
+          <div class="col-6 col-lg-3">
+              <!-- article: tek başına anlamı olan içerik. Her ürün ayrı bir içerik. -->
+            <article class="urun-karti">
+              <!-- Etiket bu kutuya göre (fotoğrafın sol üstüne) yerleşir -->
+              <div class="urun-foto">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=600&fit=crop" alt="Yeşil kadife kanepe" loading="lazy">
+                <span class="urun-etiket indirim">%19 indirim</span>
+              </div>
+              <!-- Kalp karta göre sağ üste yerleşir. Yalnızca ikon olduğu için aria-label şart. -->
+              <button class="favori" type="button" aria-label="Yosun Kadife Kanepe favori"><i class="bi bi-heart"></i></button>
+              <div class="urun-bilgi">
+                <p class="text-body-secondary mb-1 small">Oturma Grubu</p>
+                <!-- stretched-link: linki kartın tamamına yayar, fotoğrafa tıklayan da ürüne gider -->
+                <h3><a class="stretched-link" href="#">Yosun Kadife Kanepe</a></h3>
+                <!-- s: artık geçerli olmayan eski fiyatı üstü çizili gösterir -->
+                <p class="mb-3"><strong>34.900 TL</strong> <s class="small">42.900 TL</s></p>
+                <button class="btn btn-outline-dark" type="button">Sepete ekle</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-6 col-lg-3">
+            <article class="urun-karti">
+              <div class="urun-foto">
+                <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&h=600&fit=crop" alt="Turuncu döner berjer" loading="lazy">
+                <span class="urun-etiket">Yeni</span>
+              </div>
+              <button class="favori" type="button" aria-label="Akik Döner Berjer favori"><i class="bi bi-heart"></i></button>
+              <div class="urun-bilgi">
+                <p class="text-body-secondary mb-1 small">Oturma Grubu</p>
+                <h3><a class="stretched-link" href="#">Akik Döner Berjer</a></h3>
+                <p class="mb-3"><strong>18.750 TL</strong></p>
+                <button class="btn btn-outline-dark" type="button">Sepete ekle</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-6 col-lg-3">
+            <article class="urun-karti">
+              <div class="urun-foto">
+                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&h=600&fit=crop" alt="Siyah metal yer lambası" loading="lazy">
+              </div>
+              <button class="favori" type="button" aria-label="Atölye Yer Lambası favori"><i class="bi bi-heart"></i></button>
+              <div class="urun-bilgi">
+                <p class="text-body-secondary mb-1 small">Aydınlatma</p>
+                <h3><a class="stretched-link" href="#">Atölye Yer Lambası</a></h3>
+                <p class="mb-3"><strong>3.950 TL</strong></p>
+                <button class="btn btn-outline-dark" type="button">Sepete ekle</button>
+              </div>
+            </article>
+          </div>
+          <div class="col-6 col-lg-3">
+            <article class="urun-karti">
+              <div class="urun-foto">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&h=600&fit=crop" alt="Kapitone başlıklı yatak" loading="lazy">
+                <span class="urun-etiket indirim">%14 indirim</span>
+              </div>
+              <button class="favori" type="button" aria-label="Kraliçe Kapitone Yatak favori"><i class="bi bi-heart"></i></button>
+              <div class="urun-bilgi">
+                <p class="text-body-secondary mb-1 small">Yatak Odası</p>
+                <h3><a class="stretched-link" href="#">Kraliçe Kapitone Yatak</a></h3>
+                <p class="mb-3"><strong>46.500 TL</strong> <s class="small">54.000 TL</s></p>
+                <button class="btn btn-outline-dark" type="button">Sepete ekle</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. HAFTA · SIK SORULAN SORULAR
+         Bootstrap accordion. data-bs-parent: bir soru açılınca diğeri kapanır.
+         Renkler: css/sections/anasayfa.css
+         ============================================================ -->
+    <section class="bolum" aria-label="Sık sorulan sorular">
+      <div class="container-xl">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <h2 class="bolum-baslik">Sipariş vermeden önce</h2>
+            <p>Aradığını bulamazsan bize yaz.</p>
+            <a class="btn btn-outline-dark" href="#">Soru sor</a>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion" id="sssListesi">
+              <!-- 1. soru açık başlar: butonda collapsed yok, kutuda show var, aria-expanded="true".
+                   data-bs-target ile kutunun id değeri aynı isim. -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sss0" aria-expanded="true" aria-controls="sss0">Kargo ne kadar sürer?</button>
+                </h3>
+                <div class="accordion-collapse collapse show" id="sss0" data-bs-parent="#sssListesi">
+                  <div class="accordion-body">Standart kargo 5-7 iş günü, hızlı kargo 1-3 iş günü sürer. Süreyi ödeme sayfasında seçersin.</div>
+                </div>
+              </div>
+              <!-- Kapalı başlayan soru: üç yer değişti -> farklı id (sss1), butonda collapsed,
+                   kutuda show yok, aria-expanded="false" -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sss1" aria-expanded="false" aria-controls="sss1">Ürünü iade edebilir miyim?</button>
+                </h3>
+                <div class="accordion-collapse collapse" id="sss1" data-bs-parent="#sssListesi">
+                  <div class="accordion-body">Teslim aldıktan sonra 14 gün içinde kullanılmamış ürünü iade edebilirsin.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sss2" aria-expanded="false" aria-controls="sss2">Taksit yapılıyor mu?</button>
+                </h3>
+                <div class="accordion-collapse collapse" id="sss2" data-bs-parent="#sssListesi">
+                  <div class="accordion-body">Kredi kartına 3, 6 ve 9 taksit seçeneği var. Tutarı ödeme sayfasında görürsün.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sss3" aria-expanded="false" aria-controls="sss3">Kurulum hizmeti var mı?</button>
+                </h3>
+                <div class="accordion-collapse collapse" id="sss3" data-bs-parent="#sssListesi">
+                  <div class="accordion-body">Kanepe, yatak, masa ve kitaplıklarda kurulum ücretsizdir.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ============================================================
+       2. HAFTA GÖREVİ · FOOTER
+       Bu bölümü kendi projende sen yapacaksın. Anlatımı sitedeki
+       "2. Hafta: Eğitimden Sonra" dersinin "Haftanın Görevi" adımında.
+       ============================================================ -->
+
+  <!-- Bootstrap'in JavaScript'i: menünün açılıp kapanmasını ve slider'ın dönmesini bu dosya sağlar.
+       1. ve 2. haftada hiç JavaScript yazmıyoruz. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

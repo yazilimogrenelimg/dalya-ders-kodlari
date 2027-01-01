@@ -1,0 +1,23 @@
+/* ---------- 1. HAFTA · Duyuru çubuğu ---------- */
+.duyuru {
+  background: var(--ana);   /* renk değişkenlerden geliyor */
+  color: #fff;
+  font-size: 0.875rem;
+}
+.duyuru strong { color: var(--vurgu); }   /* indirim kodu sarı görünsün */
+
+/* ---------- 1. HAFTA · Header ve menü ---------- */
+.site-header { background: #fff; border-bottom: 1px solid #e9ecef; }
+
+/* Logo. !important: Bootstrap'in navbar-brand rengini ezmek için */
+.marka {
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--ana) !important;
+  letter-spacing: -0.03em;
+}
+
+/* Menü linkleri */
+.nav-link { font-weight: 500; }
+.nav-link.active { color: var(--ana) !important; font-weight: 700; }   /* bulunduğumuz sayfa */
+.nav-link.indirim { color: var(--sicak); }                             /* İndirim linki turuncu */

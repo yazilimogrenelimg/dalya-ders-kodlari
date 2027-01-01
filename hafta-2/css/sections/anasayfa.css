@@ -1,0 +1,9 @@
+/* 1. HAFTA GÖREVİ · Avantajlar ve kategoriler
+   Bu kısmı kendi projende sen dolduracaksın. */
+
+/* ---------- 2. HAFTA · Sık sorulanlar ----------
+   Açık sorunun renklerini Bootstrap değişkenleriyle kendi renklerimize bağlıyoruz. */
+.accordion {
+  --bs-accordion-active-bg: var(--acik);
+  --bs-accordion-active-color: var(--ana-koyu);
+}

@@ -1,0 +1,10 @@
+/* Bütün CSS dosyaları burada toplanır. HTML sadece bu dosyayı çağırır.
+   Sıra önemli: önce renk değişkenleri, sonra genel kurallar, en son bölümler. */
+@import url("base/degiskenler.css");
+@import url("base/genel.css");
+@import url("components/butonlar.css");
+@import url("components/urun-karti.css");   /* 2. hafta */
+@import url("sections/header.css");
+@import url("sections/hero.css");
+@import url("sections/anasayfa.css");
+@import url("sections/footer.css");         /* 2. hafta (görev) */
